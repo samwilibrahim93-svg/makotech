@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Boutique — Pièces détachées et accessoires pour smartphones | MAKODIGITALHUB</title>
+<meta name="description" content="Écrans, batteries, chargeurs, câbles, coques et accessoires informatiques. Commandez sur WhatsApp.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="contenu">
+  <div class="page-hero"><div class="container"><h1 data-i18n="shop.title">Boutique</h1><p data-i18n="shop.sub"></p></div></div>
+  <section>
+    <div class="container">
+      <div class="shop-tools">
+        <div><label for="q" data-i18n="shop.search">Rechercher un produit</label><input id="q" type="search" data-i18n-ph="shop.searchph" autocomplete="off"></div>
+        <div><label for="cat" data-i18n="shop.category">Catégorie</label><select id="cat"></select></div>
+        <div><label for="sort" data-i18n="shop.sort">Trier par</label><select id="sort"></select></div>
+      </div>
+      <div id="demo-banner" class="banner-demo hidden" data-i18n="shop.demo"></div>
+      <div id="shop-msg" class="state hidden" role="status"></div>
+      <div id="products" class="product-grid"></div>
+      <p class="muted" data-i18n="shop.updated"></p>
+    </div>
+  </section>
+</main>
+<dialog id="detail"><div class="dialog-body" id="detail-body"></div></dialog>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="config.js"></script><script src="i18n.js"></script><script src="app.js"></script><script src="catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Demande de réparation — téléphone ou ordinateur | MAKODIGITALHUB</title>
+<meta name="description" content="Demandez la réparation de votre téléphone ou ordinateur : décrivez le problème et envoyez votre demande sur WhatsApp.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="contenu">
+  <div class="page-hero"><div class="container"><h1 data-i18n="rep.title">Demande de réparation</h1><p data-i18n="rep.sub"></p></div></div>
+  <section>
+    <div class="container form-card">
+      <div class="warn" data-i18n="rep.warning"></div>
+      <form id="repair-form" novalidate>
+        <div class="field"><label for="name" data-i18n="rep.name"></label><input id="name" autocomplete="name" data-required maxlength="80"><div class="field-error" id="err-name" role="alert"></div></div>
+        <div class="field"><label for="phone" data-i18n="rep.phone"></label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" data-required data-kind="phone" maxlength="25"><div class="field-error" id="err-phone" role="alert"></div></div>
+        <div class="field"><label for="type" data-i18n="rep.type"></label><select id="type" data-required></select><div class="field-error" id="err-type" role="alert"></div></div>
+        <div class="field"><label for="model" data-i18n="rep.model"></label><input id="model" data-required maxlength="80" data-i18n-ph="rep.model.ph"><div class="field-error" id="err-model" role="alert"></div></div>
+        <div class="field"><label for="problem" data-i18n="rep.problem"></label><textarea id="problem" data-required data-min="10" maxlength="800" data-i18n-ph="rep.problem.ph"></textarea><div class="field-error" id="err-problem" role="alert"></div></div>
+        <div class="field"><label for="service" data-i18n="rep.service"></label><select id="service"></select></div>
+        <div class="field"><label for="avail" data-i18n="rep.avail"></label><input id="avail" maxlength="120" data-i18n-ph="rep.avail.ph"></div>
+        <button type="submit" class="btn btn-gold" data-i18n="rep.submit">Envoyer ma demande</button>
+      </form>
+      <div id="recap" class="recap hidden" aria-live="polite">
+        <h2 data-i18n="rep.recap"></h2>
+        <pre id="recap-text"></pre>
+        <a id="recap-send" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#" data-i18n="rep.send"></a>
+        <p class="muted" data-i18n="rep.note"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="config.js"></script><script src="i18n.js"></script><script src="app.js"></script><script src="forms.js"></script>
+</body>
+</html>

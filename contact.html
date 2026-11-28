@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Contact — MAKODIGITALHUB</title>
+<meta name="description" content="Contactez MAKODIGITALHUB par WhatsApp pour une réparation, un dépannage informatique ou une pièce détachée.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="contenu">
+  <div class="page-hero"><div class="container"><h1 data-i18n="contact.title">Contact</h1><p data-i18n="contact.sub"></p></div></div>
+  <section>
+    <div class="container two-col">
+      <ul class="contact-list" id="contact-info"></ul>
+      <div>
+        <h2 data-i18n="contact.form">Écrivez-nous</h2>
+        <form id="contact-form" novalidate>
+          <div class="field"><label for="c-name" data-i18n="rep.name"></label><input id="c-name" autocomplete="name" data-required maxlength="80"><div class="field-error" id="err-c-name" role="alert"></div></div>
+          <div class="field"><label for="c-phone" data-i18n="rep.phone"></label><input id="c-phone" type="tel" autocomplete="tel" inputmode="tel" data-required data-kind="phone" maxlength="25"><div class="field-error" id="err-c-phone" role="alert"></div></div>
+          <div class="field"><label for="c-message" data-i18n="contact.message"></label><textarea id="c-message" data-required data-min="10" maxlength="800" data-i18n-ph="contact.message.ph"></textarea><div class="field-error" id="err-c-message" role="alert"></div></div>
+          <button type="submit" class="btn btn-gold" data-i18n="contact.send">Préparer mon message</button>
+        </form>
+        <div id="recap" class="recap hidden" aria-live="polite">
+          <pre id="recap-text"></pre>
+          <a id="recap-send" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#" data-i18n="rep.send"></a>
+          <p class="muted" data-i18n="rep.note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="config.js"></script><script src="i18n.js"></script><script src="app.js"></script><script src="pages.js"></script><script src="forms.js"></script>
+</body>
+</html>

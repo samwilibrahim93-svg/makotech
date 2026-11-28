@@ -1,0 +1,39 @@
+-- ============================================================
+-- MAKODIGITALHUB — Base de données du catalogue (Supabase)
+-- À coller dans Supabase > SQL Editor > New query > Run.
+-- Ne supprime rien : crée seulement la table "products" si elle n'existe pas.
+-- ============================================================
+
+create table if not exists public.products (
+  id           uuid primary key default gen_random_uuid(),
+  name         text not null check (char_length(name) between 1 and 120),
+  category     text not null default 'other'
+               check (category in ('screens','batteries','chargers','audio','cases','connectors','it','other')),
+  brand_compat text check (char_length(brand_compat) <= 120),
+  description  text check (char_length(description) <= 600),
+  price_fcfa   integer check (price_fcfa is null or price_fcfa >= 0),   -- vide = « Prix sur demande »
+  availability text not null default 'unknown'
+               check (availability in ('in_stock','out_of_stock','on_order','unknown')),
+  image_url    text check (image_url is null or image_url ~ '^https://'),
+  is_active    boolean not null default true,                            -- false = produit masqué sur le site
+  created_at   timestamptz not null default now()
+);
+
+-- SÉCURITÉ : le public peut seulement LIRE les produits actifs.
+-- Personne sans compte administrateur ne peut ajouter, modifier ou supprimer.
+alter table public.products enable row level security;
+
+drop policy if exists "Lecture publique des produits actifs" on public.products;
+create policy "Lecture publique des produits actifs"
+  on public.products for select
+  to anon, authenticated
+  using (is_active = true);
+
+-- (Aucune règle insert/update/delete : seul le propriétaire, connecté au tableau de bord Supabase, peut modifier.)
+
+-- Les valeurs possibles de "category" :
+--   screens = Écrans de remplacement   batteries = Batteries   chargers = Chargeurs et câbles
+--   audio = Écouteurs et accessoires audio   cases = Coques et protections d'écran
+--   connectors = Connecteurs de charge   it = Accessoires informatiques   other = Autres pièces détachées
+-- Les valeurs possibles de "availability" :
+--   in_stock = En stock   out_of_stock = Rupture   on_order = Sur commande   unknown = À confirmer
