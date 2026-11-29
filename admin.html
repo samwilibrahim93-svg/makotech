@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace administrateur | MAKODIGITALHUB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+<header class="admin-bar">
+  <div class="container admin-bar-inner">
+    <strong>MAKODIGITALHUB · Administration</strong>
+    <span class="admin-bar-actions">
+      <a class="btn btn-ghost" href="index.html">Voir le site</a>
+      <button type="button" id="logout" class="btn btn-ghost hidden">Se déconnecter</button>
+    </span>
+  </div>
+</header>
+<main class="container admin-main">
+  <div id="msg" class="admin-msg" role="status" aria-live="polite"></div>
+
+  <section id="login-view" class="card form-card hidden">
+    <h1>Connexion</h1>
+    <p class="muted">Réservé au propriétaire du site.</p>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn btn-gold">Se connecter</button>
+    </form>
+    <p class="muted">Mot de passe oublié ? Dans Supabase : Authentication → Users → ton compte → « Send password recovery » ou « Reset password ».</p>
+  </section>
+
+  <section id="app-view" class="hidden">
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab" data-tab="products">Produits</button>
+      <button type="button" class="tab" data-tab="work">Réalisations</button>
+      <button type="button" class="tab" data-tab="settings">Réglages du site</button>
+    </nav>
+    <div id="panel"></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -5,6 +5,25 @@ Tout ce qui est utilisé ici est gratuit : GitHub (compte gratuit), GitHub Pages
 
 ---
 
+## 0. L'espace administrateur (modifier le site sans toucher au code)
+
+Adresse : `https://TON-NOM.github.io/makodigitalhub/admin.html` (lien « Admin » en bas du site aussi).
+Tu peux y **ajouter, modifier, supprimer** tes produits (avec photo), tes réalisations (photos avant/après) et les réglages du site (WhatsApp, téléphone, e-mail, ville, horaires, réseaux sociaux, histoire de l'entreprise). Les visiteurs voient les changements en 2 minutes environ.
+
+**Première connexion (à faire une seule fois) :**
+1. Dans Supabase : **Authentication → Users → Add user → Create new user**. Mets ton e-mail et un mot de passe solide (que tu es le seul à connaître), et coche **Auto Confirm User**.
+2. Dis-moi l'e-mail utilisé : je te donne les droits d'administrateur. Sans cette étape, la connexion est refusée (c'est voulu : un compte inconnu ne peut rien modifier).
+3. Ouvre `admin.html`, connecte-toi, et utilise les onglets **Produits**, **Réalisations**, **Réglages du site**.
+
+**Bon à savoir :**
+- Ne partage jamais ton mot de passe, même avec moi.
+- Pour cacher un produit sans le supprimer, modifie-le et décoche « Visible sur le site ».
+- Les photos sont réduites automatiquement (JPG, PNG ou WebP).
+- La protection est faite par Supabase : même si quelqu'un trouve la page admin, sans ton compte il ne peut rien changer.
+- Les réglages saisis dans l'admin remplacent ceux de `config.js`.
+
+---
+
 ## 1. Où modifier chaque information ?
 
 | Ce que tu veux changer | Où | Comment |
@@ -76,7 +95,7 @@ Pour modifier plus tard : ouvre le fichier sur GitHub, clique sur le crayon ✏�
 
 ## 4. Réalisations (photos avant/après)
 
-La page « Nos réalisations » affiche volontairement un espace vide : on n'affiche que de **vraies** réparations. Quand tu auras de vraies photos (avec l'accord du client), demande-moi de t'ajouter la galerie : je le ferai avec toi.
+La page « Nos réalisations » affiche volontairement un espace vide : on n'affiche que de **vraies** réparations. Quand tu as de vraies photos (avec l'accord du client), ajoute-les dans l'espace administrateur, onglet **Réalisations**.
 
 ---
 

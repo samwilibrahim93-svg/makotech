@@ -68,6 +68,50 @@
     MDH.applyI18n(host);
   }
 
-  document.addEventListener("mdh:ready", function () { renderServices(); renderContact(); renderWork(); renderActs(); });
+
+  // Histoire de l'entreprise (texte saisi dans l'espace administrateur)
+  function renderStory() {
+    var box = $("story-box"); if (!box) return;
+    var h = C.histoire || {}, txt = (MDH.lang() === "en" ? (h.en || h.fr) : (h.fr || h.en)) || "";
+    if (!txt.trim()) return; // rien de saisi : on garde le message « à compléter »
+    box.textContent = ""; box.removeAttribute("data-i18n"); box.className = "prose";
+    txt.split(/\n{2,}/).forEach(function (para) { if (para.trim()) box.appendChild(MDH.el("p", { text: para.trim() })); });
+  }
+
+  // Galerie de réalisations (table "realisations" de Supabase)
+  var workRows = null;
+  function renderWorkGallery() {
+    var host = $("work-gallery"); if (!host || !workRows) return;
+    host.textContent = "";
+    workRows.forEach(function (r) {
+      var card = MDH.el("article", { class: "card work-card" }), ba = MDH.el("div", { class: "ba" });
+      [["before_url", "work.before"], ["after_url", "work.after"]].forEach(function (x) {
+        var u = MDH.safeHttps(r[x[0]]); if (!u) return;
+        var fig = MDH.el("figure"); fig.appendChild(MDH.el("img", { src: u, alt: String(r.title || ""), loading: "lazy", width: "400", height: "300" }));
+        fig.appendChild(MDH.el("figcaption", { i18n: x[1] })); ba.appendChild(fig);
+      });
+      if (ba.childNodes.length) card.appendChild(ba);
+      var cat = { phone: "work.cat1", computer: "work.cat2", technical: "work.cat3" }[r.category];
+      if (cat) card.appendChild(MDH.el("span", { class: "chip", i18n: cat }));
+      card.appendChild(MDH.el("h3", { text: String(r.title || "").slice(0, 120) }));
+      if (r.description) card.appendChild(MDH.el("p", { class: "muted", text: String(r.description).slice(0, 600) }));
+      host.appendChild(card);
+    });
+    var empty = $("work-empty"); if (empty) empty.classList.toggle("hidden", workRows.length > 0);
+    MDH.applyI18n(host);
+  }
+  function loadWork() {
+    if (!$("work-gallery") || !C.supabaseUrl || !C.supabaseCle) return;
+    var h = { apikey: C.supabaseCle };
+    if (C.supabaseCle.indexOf("sb_publishable_") !== 0) h.Authorization = "Bearer " + C.supabaseCle;
+    fetch(C.supabaseUrl.replace(/\/$/, "") + "/rest/v1/realisations?select=*&is_active=eq.true&order=created_at.desc&limit=60", { headers: h })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (rows) { workRows = Array.isArray(rows) ? rows : []; renderWorkGallery(); })
+      .catch(function () { /* en cas d'erreur, le message « espace prêt » reste affiché */ });
+  }
+
+  document.addEventListener("mdh:ready", function () { renderServices(); renderContact(); renderWork(); renderActs(); renderStory(); loadWork(); });
+  document.addEventListener("mdh:settings", function () { renderContact(); renderStory(); });
+  document.addEventListener("mdh:lang", function () { renderStory(); });
   // Les textes du contenu généré se mettent à jour à chaque changement de langue (applyI18n couvre tout le document).
 })();

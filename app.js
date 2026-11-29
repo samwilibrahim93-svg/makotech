@@ -62,6 +62,7 @@
   function buildHeader() {
     var host = document.getElementById("site-header");
     if (!host) return;
+    host.textContent = "";
     var cur = currentFile();
     var links = PAGES.map(function (p) {
       var a = el("a", { href: p[0], i18n: p[1] });
@@ -98,6 +99,7 @@
   function buildFooter() {
     var host = document.getElementById("site-footer");
     if (!host) return;
+    host.textContent = "";
     var cols = el("div", { class: "container footer-grid" });
 
     var c1 = el("div");
@@ -134,7 +136,8 @@
 
     var bottom = el("div", { class: "container footer-bottom" }, [
       el("span", { id: "copyright" }),
-      el("a", { href: "mentions.html", i18n: "footer.legal" })
+      el("a", { href: "mentions.html", i18n: "footer.legal" }),
+      el("a", { href: "admin.html", class: "muted", text: "Admin", rel: "nofollow" })
     ]);
     host.appendChild(cols); host.appendChild(bottom);
   }
@@ -159,6 +162,39 @@
     document.dispatchEvent(new CustomEvent("mdh:lang", { detail: l }));
   }
 
+
+  // ---------- Réglages modifiables depuis l'espace administrateur ----------
+  // Les valeurs de config.js servent de base ; celles saisies dans l'admin (table site_settings) les remplacent.
+  var SKEYS = ["whatsapp", "telephone", "email", "ville", "adresse", "horaires", "facebook", "instagram", "tiktok", "youtube", "histoire_fr", "histoire_en"];
+  function applySettings(d) {
+    if (!d || typeof d !== "object") return;
+    function str(k, max) { return typeof d[k] === "string" ? d[k].slice(0, max) : null; }
+    var v;
+    if ((v = str("whatsapp", 15)) !== null && /^\d{8,15}$/.test(v)) C.whatsapp = v;
+    ["telephone", "ville", "adresse", "horaires"].forEach(function (k) { if ((v = str(k, 200)) !== null) C[k] = v; });
+    if ((v = str("email", 120)) !== null && (v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))) C.email = v;
+    C.reseaux = C.reseaux || {};
+    ["facebook", "instagram", "tiktok", "youtube"].forEach(function (k) { if ((v = str(k, 200)) !== null && (v === "" || safeHttps(v))) C.reseaux[k] = v; });
+    C.histoire = { fr: str("histoire_fr", 2000) || "", en: str("histoire_en", 2000) || "" };
+  }
+  var cachedSettings = "";
+  try { cachedSettings = localStorage.getItem("mdh_settings") || ""; if (cachedSettings) applySettings(JSON.parse(cachedSettings)); } catch (e) { cachedSettings = ""; }
+  function fetchSettings() {
+    if (!C.supabaseUrl || !C.supabaseCle) return;
+    var h = { apikey: C.supabaseCle };
+    if (C.supabaseCle.indexOf("sb_publishable_") !== 0) h.Authorization = "Bearer " + C.supabaseCle;
+    fetch(C.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=data&id=eq.1", { headers: h })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (rows) {
+        var data = rows && rows[0] && rows[0].data, txt = JSON.stringify(data || {});
+        if (!data || txt === "{}" || txt === cachedSettings) return;
+        try { localStorage.setItem("mdh_settings", txt); } catch (e) { /* ignoré */ }
+        cachedSettings = txt; applySettings(data);
+        buildHeader(); buildFooter(); applyI18n();
+        document.dispatchEvent(new CustomEvent("mdh:settings"));
+      }).catch(function () { /* hors ligne : on garde les valeurs déjà connues */ });
+  }
+
   // ---------- Démarrage ----------
   window.MDH = { t: t, el: el, icon: icon, waLink: waLink, safeHttps: safeHttps, SERVICES: SERVICES, CATEGORIES: CATEGORIES, applyI18n: applyI18n, lang: function () { return lang; } };
   buildHeader(); buildFooter();
@@ -167,6 +203,7 @@
     if (started) return; started = true;
     applyI18n();
     document.dispatchEvent(new CustomEvent("mdh:ready"));
+    fetchSettings();
   }
   document.addEventListener("DOMContentLoaded", start);
   if (document.readyState === "complete") start();
