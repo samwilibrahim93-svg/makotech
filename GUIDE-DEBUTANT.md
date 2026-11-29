@@ -5,22 +5,29 @@ Tout ce qui est utilisé ici est gratuit : GitHub (compte gratuit), GitHub Pages
 
 ---
 
-## 0. L'espace administrateur (modifier le site sans toucher au code)
+## 0. Comment le site est organisé
 
-Adresse : `https://TON-NOM.github.io/makodigitalhub/admin.html` (lien « Admin » en bas du site aussi).
-Tu peux y **ajouter, modifier, supprimer** tes produits (avec photo), tes réalisations (photos avant/après) et les réglages du site (WhatsApp, téléphone, e-mail, ville, horaires, réseaux sociaux, histoire de l'entreprise). Les visiteurs voient les changements en 2 minutes environ.
+Le site est **une seule page** : tout s'ouvre depuis l'accueil avec le menu (Accueil, Nos services, Boutique, Nos réalisations, À propos, Contact, Demander une réparation), sans recharger. Les anciens liens (`services.html`, `boutique.html`…) redirigent automatiquement vers la bonne section.
 
-**Première connexion (à faire une seule fois) :**
-1. Dans Supabase : **Authentication → Users → Add user → Create new user**. Mets ton e-mail et un mot de passe solide (que tu es le seul à connaître), et coche **Auto Confirm User**.
-2. Dis-moi l'e-mail utilisé : je te donne les droits d'administrateur. Sans cette étape, la connexion est refusée (c'est voulu : un compte inconnu ne peut rien modifier).
-3. Ouvre `admin.html`, connecte-toi, et utilise les onglets **Produits**, **Réalisations**, **Réglages du site**.
+## 0 bis. L'espace administrateur (modifier le site sans toucher au code)
+
+**Adresse à garder pour toi** : `https://TON-NOM.github.io/makodigitalhub/admin.html` (mets-la dans tes favoris). Aucun bouton ni lien du site ne mène vers cette page, et elle n'est pas référencée par Google. La vraie protection est ton compte : sans lui, personne ne peut rien modifier.
+
+Cinq onglets :
+- **Produits** : ajouter, modifier, supprimer, photo, masquer → page Boutique.
+- **Réalisations** : photos avant/après → page Nos réalisations et accueil.
+- **Matériel de travail** : photo et description de tes vrais outils → page À propos et accueil.
+- **Mon profil** : photo de profil, nom, titre, présentation, histoire, photo principale de l'accueil → accueil et page À propos.
+- **Coordonnées** : WhatsApp, téléphone, e-mail, ville, adresse, horaires, réseaux sociaux → accueil, page Contact et bas de page.
+
+Ce que tu enregistres est visible par les visiteurs en moins de 2 minutes (recharge la page du site si besoin).
 
 **Bon à savoir :**
 - Ne partage jamais ton mot de passe, même avec moi.
-- Pour cacher un produit sans le supprimer, modifie-le et décoche « Visible sur le site ».
+- Pour cacher un élément sans le supprimer, modifie-le et décoche « Visible sur le site ».
 - Les photos sont réduites automatiquement (JPG, PNG ou WebP).
-- La protection est faite par Supabase : même si quelqu'un trouve la page admin, sans ton compte il ne peut rien changer.
-- Les réglages saisis dans l'admin remplacent ceux de `config.js`.
+- **Sécurité conseillée** : dans Supabase, **Authentication → Sign In / Providers**, désactive « Allow new users to sign up », et active la protection contre les mots de passe piratés (Authentication → Attack Protection, selon ton offre).
+- Mot de passe oublié : Supabase → Authentication → Users → ton compte → envoyer un lien de récupération.
 
 ---
 
@@ -75,7 +82,7 @@ Tant que `supabaseUrl` et `supabaseCle` sont vides, le site montre 3 produits **
 
 1. Crée un compte sur **github.com**.
 2. Clique sur **New repository**, nomme-le (ex. `makodigitalhub`), choisis **Public**, puis **Create repository**.
-3. Clique sur **uploading an existing file**, glisse **tous les fichiers du dossier `makodigitalhub`** (pas le dossier lui-même, son contenu : `index.html`, `config.js`, `style.css`, etc.), puis **Commit changes**.
+3. Clique sur **uploading an existing file**, glisse **tous les fichiers du dossier `makodigitalhub`** (remplace les anciens, y compris `admin.html`, `admin.js`, `style.css`, `i18n.js`) (pas le dossier lui-même, son contenu : `index.html`, `config.js`, `style.css`, etc.), puis **Commit changes**.
 4. Va dans **Settings → Pages**. Sous **Branch**, choisis `main` et le dossier `/ (root)`, puis **Save**.
 5. Attends 1 à 2 minutes. Ton site est disponible à l'adresse `https://TON-NOM.github.io/makodigitalhub/`.
 
@@ -84,7 +91,8 @@ Pour modifier plus tard : ouvre le fichier sur GitHub, clique sur le crayon ✏�
 > Ton dépôt est public : n'y mets **jamais** de mot de passe ni de clé secrète. Le numéro WhatsApp et la clé *publishable* Supabase sont faits pour être publics.
 
 **Vérifications après la mise en ligne** (à faire sur ton téléphone) :
-- Les 6 pages s'ouvrent depuis le menu.
+- Toutes les sections s'ouvrent depuis le menu, sans quitter l'accueil.
+- Aucun lien du site ne mène vers l'espace administrateur.
 - Le bouton WhatsApp ouvre bien **ta** conversation.
 - Le bouton « English » change la langue.
 - Un produit ajouté dans Supabase apparaît dans la boutique après 2 minutes.
@@ -93,11 +101,9 @@ Pour modifier plus tard : ouvre le fichier sur GitHub, clique sur le crayon ✏�
 
 ---
 
-## 4. Réalisations (photos avant/après)
+## 4. Réalisations et matériel (photos)
 
-La page « Nos réalisations » affiche volontairement un espace vide : on n'affiche que de **vraies** réparations. Quand tu as de vraies photos (avec l'accord du client), ajoute-les dans l'espace administrateur, onglet **Réalisations**.
-
----
+Ces deux espaces restent masqués tant que tu n'as rien ajouté : on n'affiche que de **vraies** photos (avec l'accord du client pour les réparations). Ajoute-les dans l'espace administrateur, onglets **Réalisations** et **Matériel de travail**.
 
 ## 5. Ce qui fonctionne et ce qui ne fonctionne pas encore
 

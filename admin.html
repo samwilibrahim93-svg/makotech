@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Espace administrateur | MAKODIGITALHUB</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -29,14 +30,15 @@
       <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div>
       <button type="submit" class="btn btn-gold">Se connecter</button>
     </form>
-    <p class="muted">Mot de passe oublié ? Dans Supabase : Authentication → Users → ton compte → « Send password recovery » ou « Reset password ».</p>
   </section>
 
   <section id="app-view" class="hidden">
     <nav class="tabs" aria-label="Sections">
       <button type="button" class="tab" data-tab="products">Produits</button>
       <button type="button" class="tab" data-tab="work">Réalisations</button>
-      <button type="button" class="tab" data-tab="settings">Réglages du site</button>
+      <button type="button" class="tab" data-tab="equipment">Matériel de travail</button>
+      <button type="button" class="tab" data-tab="profile">Mon profil</button>
+      <button type="button" class="tab" data-tab="contact">Coordonnées</button>
     </nav>
     <div id="panel"></div>
   </section>

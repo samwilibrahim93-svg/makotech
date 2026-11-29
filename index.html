@@ -8,25 +8,29 @@
 <meta name="description" content="MAKODIGITALHUB : maintenance informatique, dépannage, réparation de téléphones, pièces détachées et accessoires pour smartphones.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-featured>
+<body>
 <header id="site-header"></header>
-<main id="contenu">
+<main id="contenu" tabindex="-1">
+
+<!-- ================= ACCUEIL ================= -->
+<div class="view" id="view-home">
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <h1 data-i18n="hero.title">Votre partenaire de confiance en informatique et réparation mobile</h1>
-        <p class="lead" data-i18n="hero.sub">Maintenance informatique, réparation de téléphones et accessoires technologiques : des solutions adaptées à vos besoins.</p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.sub"></p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="demande-reparation.html" data-i18n="hero.cta1">Demander une réparation</a>
-          <a class="btn btn-ghost" href="boutique.html" data-i18n="hero.cta2">Découvrir la boutique</a>
+          <a class="btn btn-gold" href="#/reparation" data-i18n="hero.cta1"></a>
+          <a class="btn btn-ghost" href="#/boutique" data-i18n="hero.cta2"></a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 240 300" fill="none" stroke="#C9D2EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="hero-art">
+        <img id="hero-img" class="hidden" alt="" width="480" height="360">
+        <svg id="hero-svg" viewBox="0 0 240 300" fill="none" stroke="#C9D2EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="70" y="20" width="100" height="200" rx="16"/><path d="M110 36h20"/>
           <path d="M92 80h56M92 104h40M92 128h48" stroke="#2F6BFF"/>
           <circle cx="120" cy="190" r="10" stroke="#C9A24B"/>
-          <path d="M40 270h160M60 270v-18h120v18" /><path d="M30 120l24 24M54 120l-24 24" stroke="#C9A24B"/>
+          <path d="M40 270h160M60 270v-18h120v18"/><path d="M30 120l24 24M54 120l-24 24" stroke="#C9A24B"/>
           <path d="M196 70a22 22 0 0 0-30 30l-26 26 8 8 26-26a22 22 0 0 0 30-30l-10 10-8-2-2-8z" stroke="#C9A24B"/>
         </svg>
       </div>
@@ -35,14 +39,44 @@
 
   <section>
     <div class="container">
-      <div class="section-head"><h2 data-i18n="home.activities">Nos trois activités</h2></div>
+      <div class="section-head"><h2 data-i18n="home.activities"></h2></div>
       <div class="grid grid-3" id="act-cards"></div>
     </div>
   </section>
 
-  <section class="section-gray">
+  <section class="section-gray" id="home-products-section">
     <div class="container">
-      <div class="section-head"><h2 data-i18n="home.why">Pourquoi MAKODIGITALHUB</h2></div>
+      <div class="section-head"><h2 data-i18n="home.products"></h2></div>
+      <div id="home-demo-banner" class="banner-demo hidden" data-i18n="shop.demo"></div>
+      <div id="home-shop-msg" class="state hidden" role="status"></div>
+      <div id="home-products" class="product-grid"></div>
+      <p class="more"><a href="#/boutique" data-i18n="home.allproducts"></a></p>
+    </div>
+  </section>
+
+  <section id="home-work-section" class="hidden">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="home.work"></h2></div>
+      <div id="home-work" class="grid grid-3"></div>
+      <p class="more"><a href="#/realisations" data-i18n="work.more"></a></p>
+    </div>
+  </section>
+
+  <section class="section-gray hidden" id="home-profile-section">
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="home.tech"></h2></div>
+      <div id="home-profile"></div>
+      <div id="home-equip-wrap" class="hidden">
+        <h3 class="sub-h" data-i18n="home.equip"></h3>
+        <div id="home-equip" class="grid grid-4"></div>
+        <p class="more"><a href="#/a-propos" data-i18n="nav.about"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head"><h2 data-i18n="home.why"></h2></div>
       <div class="grid grid-3">
         <article class="card"><h3 data-i18n="why.1.t"></h3><p class="muted" data-i18n="why.1.d"></p></article>
         <article class="card"><h3 data-i18n="why.2.t"></h3><p class="muted" data-i18n="why.2.d"></p></article>
@@ -51,37 +85,146 @@
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <div class="section-head"><h2 data-i18n="home.work">Quelques réalisations</h2></div>
-      <div class="empty-box" data-i18n="work.empty"></div>
-      <p><a href="realisations.html" data-i18n="nav.work">Nos réalisations</a></p>
-    </div>
-  </section>
-
   <section class="section-gray">
     <div class="container">
-      <div class="section-head"><h2 data-i18n="home.products">Produits sélectionnés</h2></div>
-      <div id="demo-banner" class="banner-demo hidden" data-i18n="shop.demo"></div>
-      <div id="shop-msg" class="state hidden" role="status"></div>
-      <div id="products" class="product-grid"></div>
-      <p><a href="boutique.html" data-i18n="home.allproducts">Voir toute la boutique</a></p>
+      <div class="section-head"><h2 data-i18n="home.find"></h2></div>
+      <ul class="contact-list find-grid" id="find-info"></ul>
     </div>
   </section>
 
   <section>
     <div class="container">
       <div class="card">
-        <h2 data-i18n="home.cta.t">Un appareil en panne ? Parlons-en.</h2>
+        <h2 data-i18n="home.cta.t"></h2>
         <p class="muted" data-i18n="home.cta.d"></p>
         <a class="btn btn-wa" data-wa-hello="1" target="_blank" rel="noopener noreferrer" href="#" data-i18n="wa.button"></a>
-        <a class="btn btn-outline" href="demande-reparation.html" data-i18n="nav.repair"></a>
+        <a class="btn btn-outline" href="#/reparation" data-i18n="nav.repair"></a>
       </div>
     </div>
   </section>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<div class="view hidden" id="view-services">
+  <div class="page-hero"><div class="container"><h1 data-i18n="services.title"></h1><p data-i18n="services.sub"></p></div></div>
+  <section><div class="container">
+    <p class="muted" data-i18n="services.notice"></p>
+    <div class="grid grid-3" id="svc-cards"></div>
+  </div></section>
+</div>
+
+<!-- ================= BOUTIQUE ================= -->
+<div class="view hidden" id="view-boutique">
+  <div class="page-hero"><div class="container"><h1 data-i18n="shop.title"></h1><p data-i18n="shop.sub"></p></div></div>
+  <section><div class="container">
+    <div class="shop-tools">
+      <div><label for="q" data-i18n="shop.search"></label><input id="q" type="search" data-i18n-ph="shop.searchph" autocomplete="off"></div>
+      <div><label for="cat" data-i18n="shop.category"></label><select id="cat"></select></div>
+      <div><label for="sort" data-i18n="shop.sort"></label><select id="sort"></select></div>
+    </div>
+    <div id="demo-banner" class="banner-demo hidden" data-i18n="shop.demo"></div>
+    <div id="shop-msg" class="state hidden" role="status"></div>
+    <div id="products" class="product-grid"></div>
+    <p class="muted" data-i18n="shop.updated"></p>
+  </div></section>
+</div>
+
+<!-- ================= DEMANDE DE RÉPARATION ================= -->
+<div class="view hidden" id="view-reparation">
+  <div class="page-hero"><div class="container"><h1 data-i18n="rep.title"></h1><p data-i18n="rep.sub"></p></div></div>
+  <section><div class="container form-card">
+    <div class="warn" data-i18n="rep.warning"></div>
+    <form id="repair-form" novalidate>
+      <div class="field"><label for="name" data-i18n="rep.name"></label><input id="name" autocomplete="name" data-required maxlength="80"><div class="field-error" id="err-name" role="alert"></div></div>
+      <div class="field"><label for="phone" data-i18n="rep.phone"></label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" data-required data-kind="phone" maxlength="25"><div class="field-error" id="err-phone" role="alert"></div></div>
+      <div class="field"><label for="type" data-i18n="rep.type"></label><select id="type" data-required></select><div class="field-error" id="err-type" role="alert"></div></div>
+      <div class="field"><label for="model" data-i18n="rep.model"></label><input id="model" data-required maxlength="80" data-i18n-ph="rep.model.ph"><div class="field-error" id="err-model" role="alert"></div></div>
+      <div class="field"><label for="problem" data-i18n="rep.problem"></label><textarea id="problem" data-required data-min="10" maxlength="800" data-i18n-ph="rep.problem.ph"></textarea><div class="field-error" id="err-problem" role="alert"></div></div>
+      <div class="field"><label for="service" data-i18n="rep.service"></label><select id="service"></select></div>
+      <div class="field"><label for="avail" data-i18n="rep.avail"></label><input id="avail" maxlength="120" data-i18n-ph="rep.avail.ph"></div>
+      <button type="submit" class="btn btn-gold" data-i18n="rep.submit"></button>
+    </form>
+    <div id="recap" class="recap hidden" aria-live="polite">
+      <h2 data-i18n="rep.recap"></h2>
+      <pre id="recap-text"></pre>
+      <a id="recap-send" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#" data-i18n="rep.send"></a>
+      <p class="muted" data-i18n="rep.note"></p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= RÉALISATIONS ================= -->
+<div class="view hidden" id="view-realisations">
+  <div class="page-hero"><div class="container"><h1 data-i18n="work.title"></h1><p data-i18n="work.sub"></p></div></div>
+  <section><div class="container">
+    <p id="work-cats"></p>
+    <div id="work-gallery" class="grid grid-3"></div>
+    <div id="work-empty" class="empty-box" data-i18n="work.empty"></div>
+  </div></section>
+</div>
+
+<!-- ================= À PROPOS ================= -->
+<div class="view hidden" id="view-a-propos">
+  <div class="page-hero"><div class="container"><h1 data-i18n="about.title"></h1><p data-i18n="about.intro"></p></div></div>
+  <section class="hidden" id="profile-section"><div class="container prose-wide">
+    <h2 data-i18n="home.tech"></h2>
+    <div id="profile-card"></div>
+  </div></section>
+  <section class="section-gray hidden" id="story-section"><div class="container prose">
+    <h2 data-i18n="about.story"></h2>
+    <div id="story-box" class="prose"></div>
+  </div></section>
+  <section class="hidden" id="equip-section"><div class="container">
+    <h2 data-i18n="home.equip"></h2>
+    <div id="equip-gallery" class="grid grid-4"></div>
+  </div></section>
+  <section class="section-gray"><div class="container">
+    <div class="grid grid-3">
+      <article class="card"><h3 data-i18n="about.v1.t"></h3><p class="muted" data-i18n="about.v1.d"></p></article>
+      <article class="card"><h3 data-i18n="about.v2.t"></h3><p class="muted" data-i18n="about.v2.d"></p></article>
+      <article class="card"><h3 data-i18n="about.v3.t"></h3><p class="muted" data-i18n="about.v3.d"></p></article>
+      <article class="card"><h3 data-i18n="about.v4.t"></h3><p class="muted" data-i18n="about.v4.d"></p></article>
+      <article class="card"><h3 data-i18n="about.v5.t"></h3><p class="muted" data-i18n="about.v5.d"></p></article>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view hidden" id="view-contact">
+  <div class="page-hero"><div class="container"><h1 data-i18n="contact.title"></h1><p data-i18n="contact.sub"></p></div></div>
+  <section><div class="container two-col">
+    <ul class="contact-list" id="contact-info"></ul>
+    <div>
+      <h2 data-i18n="contact.form"></h2>
+      <form id="contact-form" novalidate>
+        <div class="field"><label for="c-name" data-i18n="rep.name"></label><input id="c-name" autocomplete="name" data-required maxlength="80"><div class="field-error" id="err-c-name" role="alert"></div></div>
+        <div class="field"><label for="c-phone" data-i18n="rep.phone"></label><input id="c-phone" type="tel" autocomplete="tel" inputmode="tel" data-required data-kind="phone" maxlength="25"><div class="field-error" id="err-c-phone" role="alert"></div></div>
+        <div class="field"><label for="c-message" data-i18n="contact.message"></label><textarea id="c-message" data-required data-min="10" maxlength="800" data-i18n-ph="contact.message.ph"></textarea><div class="field-error" id="err-c-message" role="alert"></div></div>
+        <button type="submit" class="btn btn-gold" data-i18n="contact.send"></button>
+      </form>
+      <div id="c-recap" class="recap hidden" aria-live="polite">
+        <pre id="c-recap-text"></pre>
+        <a id="c-recap-send" class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="#" data-i18n="rep.send"></a>
+        <p class="muted" data-i18n="rep.note"></p>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= MENTIONS LÉGALES ================= -->
+<div class="view hidden" id="view-mentions">
+  <div class="page-hero"><div class="container"><h1 data-i18n="legal.title"></h1></div></div>
+  <section><div class="container prose">
+    <h2 data-i18n="legal.s1"></h2><p data-i18n="legal.s1.d"></p>
+    <h2 data-i18n="legal.s2"></h2><p data-i18n="legal.s2.d"></p>
+    <h2 data-i18n="legal.s3"></h2><p data-i18n="legal.s3.d"></p>
+    <h2 data-i18n="legal.s4"></h2><p data-i18n="legal.s4.d"></p>
+  </div></section>
+</div>
+
 </main>
-<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-body" id="detail-body"></div></dialog>
+<dialog id="detail" aria-label="Détails du produit"><div class="dialog-body" id="detail-body"></div></dialog>
 <footer id="site-footer" class="site-footer"></footer>
-<script src="config.js"></script><script src="i18n.js"></script><script src="app.js"></script><script src="pages.js"></script><script src="catalog.js"></script>
+<script src="config.js"></script><script src="i18n.js"></script><script src="app.js"></script><script src="pages.js"></script><script src="catalog.js"></script><script src="forms.js"></script>
 </body>
 </html>

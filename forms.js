@@ -60,10 +60,13 @@
     fillServices(); fillTypes();
     document.addEventListener("mdh:lang", function () { fillServices(); fillTypes(); });
 
-    // Pré-remplissage depuis une carte de service (?service=ph)
-    var params = new URLSearchParams(location.search), pre = params.get("service");
-    var found = MDH.SERVICES.filter(function (s) { return s.id === pre; })[0];
-    if (found) { $("type").value = found.device; }
+    // Pré-remplissage : le bouton « Demander ce service » ouvre #/reparation/ph (ou /it, /mt)
+    function prefill() {
+      var cur = MDH.current(); if (!cur || cur.view !== "reparation") return;
+      var found = MDH.SERVICES.filter(function (x) { return x.id === cur.arg; })[0];
+      if (found) $("type").value = found.device;
+    }
+    document.addEventListener("mdh:route", prefill); prefill();
 
     var validateAll = wireValidation(form);
     form.addEventListener("submit", function (e) {
@@ -93,8 +96,8 @@
       if (btn.disabled || !validateAll()) return;
       lock(btn);
       var msg = t("wa.contact", { message: $("c-message").value.trim(), name: $("c-name").value.trim(), phone: $("c-phone").value.trim() });
-      $("recap-text").textContent = msg; $("recap-send").href = MDH.waLink(msg);
-      $("recap").classList.remove("hidden");
+      $("c-recap-text").textContent = msg; $("c-recap-send").href = MDH.waLink(msg);
+      $("c-recap").classList.remove("hidden");
     });
   }
 

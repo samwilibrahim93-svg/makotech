@@ -37,3 +37,10 @@ create policy "Lecture publique des produits actifs"
 --   connectors = Connecteurs de charge   it = Accessoires informatiques   other = Autres pièces détachées
 -- Les valeurs possibles de "availability" :
 --   in_stock = En stock   out_of_stock = Rupture   on_order = Sur commande   unknown = À confirmer
+
+-- ============================================================
+-- Ajouts déjà appliqués dans ton projet Supabase (pour mémoire) :
+--   tables admins, realisations, equipment, site_settings, bucket de photos "site-images",
+--   et droits : lecture publique des éléments actifs, écriture réservée aux comptes de la table admins.
+-- Ne pas relancer ce fichier sur un projet déjà configuré.
+-- ============================================================

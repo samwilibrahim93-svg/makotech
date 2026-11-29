@@ -171,7 +171,7 @@
   function listPanel(cfg) {
     var host = $("panel"); host.textContent = "";
     var head = el("div", { class: "admin-head" }, [el("h2", { text: cfg.title })]);
-    var add = el("button", { type: "button", class: "btn btn-gold", text: cfg.addLabel }); head.appendChild(add); host.appendChild(head);
+    var add = el("button", { type: "button", class: "btn btn-gold", text: cfg.addLabel }); head.appendChild(add); host.appendChild(head); if (cfg.intro) host.appendChild(el("p", { class: "muted", text: cfg.intro }));
     var list = el("div", { class: "admin-list" }, [el("p", { class: "muted", text: "Chargement…" })]); host.appendChild(list);
     function reload() {
       return api(cfg.path + "?select=*&order=created_at.desc").then(function (rows) {
@@ -204,7 +204,7 @@
       { key: "is_active", label: "Visible sur le site", type: "checkbox" }
     ];
     listPanel({
-      title: "Produits", addLabel: "Ajouter un produit", path: "/rest/v1/products", empty: "Aucun produit pour l'instant. Clique sur « Ajouter un produit ».",
+      title: "Produits", intro: "Visibles dans la page Boutique du site. Le prix vide affiche « Prix sur demande ».", addLabel: "Ajouter un produit", path: "/rest/v1/products", empty: "Aucun produit pour l'instant. Clique sur « Ajouter un produit ».",
       name: function (r) { return r.name; }, thumb: function (r) { return r.image_url; }, images: function (r) { return [r.image_url]; },
       meta: function (r) { return label(CAT_PRODUCT, r.category) + " · " + (r.price_fcfa !== null && r.price_fcfa !== undefined ? Number(r.price_fcfa).toLocaleString("fr-FR") + " " + C.devise : "Prix sur demande") + " · " + label(AVAIL, r.availability) + (r.is_active ? "" : " · MASQUÉ"); },
       edit: function (r, reload) {
@@ -230,7 +230,7 @@
       { key: "is_active", label: "Visible sur le site", type: "checkbox" }
     ];
     listPanel({
-      title: "Réalisations", addLabel: "Ajouter une réalisation", path: "/rest/v1/realisations", empty: "Aucune réalisation. Clique sur « Ajouter une réalisation » quand tu as de vraies photos.",
+      title: "Réalisations", intro: "Visibles dans la page Nos réalisations et sur l'accueil (3 dernières).", addLabel: "Ajouter une réalisation", path: "/rest/v1/realisations", empty: "Aucune réalisation. Clique sur « Ajouter une réalisation » quand tu as de vraies photos.",
       name: function (r) { return r.title; }, thumb: function (r) { return r.after_url || r.before_url; }, images: function (r) { return [r.before_url, r.after_url]; },
       meta: function (r) { return label(CAT_WORK, r.category) + (r.is_active ? "" : " · MASQUÉ"); },
       edit: function (r, reload) {
@@ -249,15 +249,53 @@
     });
   }
 
-  /* ---------- Réglages du site ---------- */
+  /* ---------- Matériel de travail ---------- */
+  function showEquipment() {
+    var fields = [
+      { key: "name", label: "Nom du matériel ou de l'outil", type: "text", required: true, max: 120, placeholder: "Ex. Station de soudure à air chaud" },
+      { key: "description", label: "À quoi il sert", type: "textarea", max: 600 },
+      { key: "image_url", label: "Photo", type: "image", folder: "equipment", hint: "Photo de ton vrai matériel. Elle est réduite automatiquement." },
+      { key: "is_active", label: "Visible sur le site", type: "checkbox" }
+    ];
+    listPanel({
+      title: "Matériel de travail", intro: "Visible dans la page À propos et sur l'accueil (4 premiers). Montre les vrais outils que tu utilises.",
+      addLabel: "Ajouter du matériel", path: "/rest/v1/equipment", empty: "Aucun matériel pour l'instant. Clique sur « Ajouter du matériel ».",
+      name: function (r) { return r.name; }, thumb: function (r) { return r.image_url; }, images: function (r) { return [r.image_url]; },
+      meta: function (r) { return (r.description ? r.description.slice(0, 60) + (r.description.length > 60 ? "…" : "") : "Sans description") + (r.is_active ? "" : " · MASQUÉ"); },
+      edit: function (r, reload) {
+        openForm({
+          title: r ? "Modifier le matériel" : "Ajouter du matériel", fields: fields, values: r || { is_active: true },
+          onSave: function (v) {
+            var row = { name: v.name, description: v.description || null, image_url: v.image_url || null, is_active: v.is_active };
+            var p = r ? api("/rest/v1/equipment?id=eq." + encodeURIComponent(r.id), { method: "PATCH", json: row }) : api("/rest/v1/equipment", { method: "POST", json: row });
+            return p.then(function () { if (r && r.image_url && r.image_url !== row.image_url) removeImage(r.image_url); msg("Enregistré. Visible sur le site en moins de 2 minutes.", "ok"); return reload(); });
+          }
+        });
+      }
+    });
+  }
+
+  /* ---------- Profil et coordonnées (table site_settings) ---------- */
   var SOC = /^https:\/\/\S+$/;
-  function showSettings() {
-    var host = $("panel"); host.textContent = ""; host.appendChild(el("p", { class: "muted", text: "Chargement…" }));
-    api("/rest/v1/site_settings?select=data&id=eq.1").then(function (rows) {
-      var d = (rows && rows[0] && rows[0].data) || {};
-      var cur = { whatsapp: C.whatsapp, telephone: C.telephone, email: C.email, ville: C.ville, adresse: C.adresse, horaires: C.horaires, facebook: (C.reseaux || {}).facebook, instagram: (C.reseaux || {}).instagram, tiktok: (C.reseaux || {}).tiktok, youtube: (C.reseaux || {}).youtube, histoire_fr: "", histoire_en: "" };
-      Object.keys(d).forEach(function (k) { if (k in cur) cur[k] = d[k]; });
-      var fields = [
+  var GROUPS = {
+    profile: {
+      title: "Mon profil et mon histoire",
+      intro: "Ces informations apparaissent sur l'accueil et dans la page À propos. Écris seulement des faits réels.",
+      fields: [
+        { key: "profil_photo", label: "Photo de profil", type: "image", folder: "profile", hint: "Une photo claire de toi (ou du responsable). Elle s'affiche en rond." },
+        { key: "profil_nom", label: "Nom affiché", type: "text", max: 80, placeholder: "Ex. Samwil" },
+        { key: "profil_titre", label: "Titre ou métier", type: "text", max: 120, placeholder: "Ex. Technicien en informatique et réparation de téléphones" },
+        { key: "profil_bio_fr", label: "Présentation courte (français)", type: "textarea", max: 1500, hint: "Laisse une ligne vide pour changer de paragraphe." },
+        { key: "profil_bio_en", label: "Présentation courte (anglais)", type: "textarea", max: 1500, hint: "Facultatif : sans version anglaise, le français est affiché." },
+        { key: "hero_photo", label: "Photo principale de l'accueil (facultatif)", type: "image", folder: "hero", hint: "Remplace l'illustration du téléphone sur la page d'accueil." },
+        { key: "histoire_fr", label: "Notre histoire (français)", type: "textarea", max: 2000 },
+        { key: "histoire_en", label: "Notre histoire (anglais)", type: "textarea", max: 2000 }
+      ]
+    },
+    contact: {
+      title: "Coordonnées et réseaux",
+      intro: "Affichées sur l'accueil, dans la page Contact et en bas de chaque page.",
+      fields: [
         { key: "whatsapp", label: "Numéro WhatsApp", type: "text", required: true, max: 15, pattern: /^\d{8,15}$/, patternMsg: "Chiffres seulement, avec l'indicatif du pays, sans + ni espaces (ex. 22901XXXXXXXX).", hint: "Chiffres seulement, avec l'indicatif du pays, sans + ni espaces." },
         { key: "telephone", label: "Téléphone affiché", type: "text", max: 30, placeholder: "+229 ..." },
         { key: "email", label: "Adresse e-mail", type: "text", max: 120, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, patternMsg: "Adresse e-mail invalide." },
@@ -267,22 +305,31 @@
         { key: "facebook", label: "Lien Facebook", type: "text", max: 200, pattern: SOC, patternMsg: "Le lien doit commencer par https://" },
         { key: "instagram", label: "Lien Instagram", type: "text", max: 200, pattern: SOC, patternMsg: "Le lien doit commencer par https://" },
         { key: "tiktok", label: "Lien TikTok", type: "text", max: 200, pattern: SOC, patternMsg: "Le lien doit commencer par https://" },
-        { key: "youtube", label: "Lien YouTube", type: "text", max: 200, pattern: SOC, patternMsg: "Le lien doit commencer par https://" },
-        { key: "histoire_fr", label: "Notre histoire (français)", type: "textarea", max: 2000, hint: "Affichée sur la page « À propos ». Écris seulement des faits réels." },
-        { key: "histoire_en", label: "Notre histoire (anglais)", type: "textarea", max: 2000, hint: "Facultatif : sans version anglaise, le français est affiché." }
-      ];
-      host.textContent = ""; host.appendChild(el("h2", { text: "Réglages du site" }));
-      host.appendChild(el("p", { class: "muted", text: "Ces informations remplacent celles du fichier config.js. Les visiteurs les voient en quelques minutes." }));
-      var form = el("form", { class: "form-card", novalidate: "novalidate" }), built = fields.map(function (f) { var b = buildField(f, cur); form.appendChild(b.node); return { f: f, b: b }; });
-      var save = el("button", { type: "submit", class: "btn btn-gold", text: "Enregistrer les réglages" }); form.appendChild(save); host.appendChild(form);
+        { key: "youtube", label: "Lien YouTube", type: "text", max: 200, pattern: SOC, patternMsg: "Le lien doit commencer par https://" }
+      ]
+    }
+  };
+  function showSettings(group) {
+    var g = GROUPS[group], host = $("panel"); host.textContent = ""; host.appendChild(el("p", { class: "muted", text: "Chargement…" }));
+    api("/rest/v1/site_settings?select=data&id=eq.1").then(function (rows) {
+      var d = (rows && rows[0] && rows[0].data) || {}, soc = C.reseaux || {};
+      var base = { whatsapp: C.whatsapp, telephone: C.telephone, email: C.email, ville: C.ville, adresse: C.adresse, horaires: C.horaires, facebook: soc.facebook, instagram: soc.instagram, tiktok: soc.tiktok, youtube: soc.youtube };
+      var cur = Object.assign({}, base, d);
+      host.textContent = ""; host.appendChild(el("h2", { text: g.title })); host.appendChild(el("p", { class: "muted", text: g.intro }));
+      var form = el("form", { class: "form-card", novalidate: "novalidate" }), built = g.fields.map(function (f) { var b = buildField(f, cur); form.appendChild(b.node); return { f: f, b: b }; });
+      var save = el("button", { type: "submit", class: "btn btn-gold", text: "Enregistrer" }); form.appendChild(save); host.appendChild(form);
       form.addEventListener("submit", function (e) {
         e.preventDefault(); if (save.disabled) return;
         if (built.filter(function (x) { return x.b.validate(); }).length) return;
         var out = {}; built.forEach(function (x) { out[x.f.key] = x.b.get(); });
+        var merged = Object.assign({}, d, out); // on garde les autres réglages intacts
         save.disabled = true; save.textContent = "Enregistrement…";
-        api("/rest/v1/site_settings?id=eq.1", { method: "PATCH", json: { data: out, updated_at: new Date().toISOString() } })
-          .then(function () { msg("Réglages enregistrés.", "ok"); }).catch(function (ex) { msg(ex.message, "error"); })
-          .then(function () { save.disabled = false; save.textContent = "Enregistrer les réglages"; });
+        api("/rest/v1/site_settings?id=eq.1", { method: "PATCH", json: { data: merged, updated_at: new Date().toISOString() } })
+          .then(function () {
+            g.fields.forEach(function (f) { if (f.type === "image" && d[f.key] && d[f.key] !== out[f.key]) removeImage(d[f.key]); });
+            d = merged; msg("Enregistré. Les visiteurs le voient en moins de 2 minutes.", "ok");
+          }).catch(function (ex) { msg(ex.message, "error"); })
+          .then(function () { save.disabled = false; save.textContent = "Enregistrer"; });
       });
     }).catch(function (e) { host.textContent = ""; msg(e.message, "error"); });
   }
@@ -291,7 +338,7 @@
   function showTab(name) {
     msg("");
     document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tab") === name)); });
-    if (name === "products") showProducts(); else if (name === "work") showWork(); else showSettings();
+    if (name === "products") showProducts(); else if (name === "work") showWork(); else if (name === "equipment") showEquipment(); else showSettings(name);
   }
   function showLogin() { $("app-view").classList.add("hidden"); $("logout").classList.add("hidden"); $("login-view").classList.remove("hidden"); }
   function showApp() {
