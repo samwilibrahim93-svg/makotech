@@ -45,6 +45,29 @@
   }
 
   /* ---------- Appels à la base (avec le jeton de l'administrateur) ---------- */
+  /* Messages d'erreur clairs (le détail technique reste entre parenthèses, utile pour demander de l'aide) */
+  var FIELD_NAMES = { author: "le nom", body: "le texte de l'avis (1 à 400 caractères)", rating: "la note (1 à 5)", image_url: "la photo", name: "le nom", title: "le titre", description: "la description", category: "la catégorie", price_fcfa: "le prix", availability: "la disponibilité", before_url: "la photo « avant »", after_url: "la photo « après »", brand_compat: "les marques compatibles" };
+  function fieldFromMessage(m) {
+    var hit = /constraint "[a-z_]*?_([a-z_]+)_check"/.exec(m || "") || /column "([a-z_]+)"/.exec(m || "");
+    if (!hit) return "";
+    var k = hit[1]; return FIELD_NAMES[k] ? " Vérifie " + FIELD_NAMES[k] + "." : "";
+  }
+  function explain(status, j) {
+    var tech = " (code " + status + (j.code ? " / " + j.code : "") + ")", m = String(j.message || "");
+    if (status === 401 || status === 403) return "Action refusée : ce compte n'a pas les droits d'administrateur. Reconnecte-toi puis réessaie." + tech;
+    if (j.code === "23514") return "Une valeur n'est pas acceptée : elle est trop longue, trop courte ou mal écrite." + fieldFromMessage(m) + tech;
+    if (j.code === "23502") return "Un champ obligatoire est vide." + fieldFromMessage(m) + tech;
+    if (j.code === "22P02" || j.code === "22003") return "Un nombre ou un format n'est pas valide (pas d'espace, pas de virgule)." + tech;
+    if (j.code === "23505") return "Cet élément existe déjà." + tech;
+    if (j.code === "PGRST204" || j.code === "42703" || j.code === "PGRST205") return "Le site et la base de données ne sont pas synchronisés : un champ ou une table n'existe pas côté Supabase. Envoie-moi ce message pour que je corrige." + fieldFromMessage(m) + tech;
+    if (status === 413) return "Le fichier est trop gros. Choisis une photo plus légère." + tech;
+    if (status === 429) return "Trop de demandes. Attends une minute puis réessaie." + tech;
+    if (status >= 500) return "Le serveur Supabase ne répond pas correctement. Réessaie dans quelques minutes." + tech;
+    if (status === 400) return "Les informations envoyées ne sont pas acceptées. Vérifie les champs du formulaire." + fieldFromMessage(m) + tech;
+    return "Une erreur est survenue." + tech;
+  }
+  function netError(e) { return e && e.name === "TypeError" ? new Error("Pas de connexion à Internet, ou Supabase est inaccessible. Vérifie ta connexion puis réessaie.") : e; }
+
   function api(path, opts, retry) {
     opts = opts || {};
     if (!session) return Promise.reject(new Error("Session expirée. Reconnecte-toi."));
@@ -57,11 +80,10 @@
     }).then(function (r) {
       if (r.status === 401 && !retry) return refresh().then(function () { return api(path, opts, true); });
       if (!r.ok) {
-        var text = r.status === 403 || r.status === 401 ? "Action refusée : ce compte n'a pas les droits d'administrateur." : "Une erreur est survenue (code " + r.status + ").";
-        return r.json().catch(function () { return {}; }).then(function (j) { if (j && j.code === "23514") text = "Une valeur n'est pas acceptée (vérifie les champs)."; throw new Error(text); });
+        return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(explain(r.status, j || {})); });
       }
       return r.status === 204 ? null : r.json().catch(function () { return null; });
-    });
+    }).catch(function (e) { throw netError(e); });
   }
 
   /* ---------- Photos : réduction puis envoi ---------- */
@@ -279,24 +301,24 @@
   function showTestimonials() {
     var fields = [
       { key: "author", label: "Nom du client (ou prénom + initiale)", type: "text", required: true, max: 80, placeholder: "Ex. Awa K." },
-      { key: "content", label: "Son avis, tel qu'il l'a donné", type: "textarea", required: true, max: 500, hint: "Écris seulement un avis réel, publié avec l'accord du client." },
+      { key: "body", label: "Son avis, tel qu'il l'a donné", type: "textarea", required: true, max: 400, hint: "Écris seulement un avis réel, publié avec l'accord du client." },
       { key: "rating", label: "Note de 1 à 5 (facultatif)", type: "text", max: 1, pattern: /^[1-5]?$/, patternMsg: "Un chiffre de 1 à 5, ou laisse vide." },
-      { key: "photo_url", label: "Photo du client (facultatif)", type: "image", folder: "testimonials", hint: "Seulement avec l'accord du client." },
+      { key: "image_url", label: "Photo du client (facultatif)", type: "image", folder: "testimonials", hint: "Seulement avec l'accord du client." },
       { key: "is_active", label: "Visible sur le site", type: "checkbox" }
     ];
     listPanel({
       title: "Témoignages", intro: "Les avis de tes vrais clients. La section n'apparaît sur le site que s'il y en a au moins un visible.",
       addLabel: "Ajouter un témoignage", path: "/rest/v1/testimonials", empty: "Aucun témoignage pour l'instant. Ajoute-en seulement quand un client te donne son accord.",
-      name: function (r) { return r.author; }, thumb: function (r) { return r.photo_url; }, images: function (r) { return [r.photo_url]; },
-      meta: function (r) { return String(r.content || "").slice(0, 60) + (String(r.content || "").length > 60 ? "…" : "") + (r.is_active ? "" : " · MASQUÉ"); },
+      name: function (r) { return r.author; }, thumb: function (r) { return r.image_url; }, images: function (r) { return [r.image_url]; },
+      meta: function (r) { return String(r.body || "").slice(0, 60) + (String(r.body || "").length > 60 ? "…" : "") + (r.is_active ? "" : " · MASQUÉ"); },
       edit: function (r, reload) {
         var vals = r ? Object.assign({}, r, { rating: r.rating == null ? "" : String(r.rating) }) : { is_active: true, rating: "" };
         openForm({
           title: r ? "Modifier le témoignage" : "Ajouter un témoignage", fields: fields, values: vals,
           onSave: function (v) {
-            var row = { author: v.author, content: v.content, rating: v.rating ? Number(v.rating) : null, photo_url: v.photo_url || null, is_active: v.is_active };
+            var row = { author: v.author, body: v.body, rating: v.rating ? Number(v.rating) : null, image_url: v.image_url || null, is_active: v.is_active };
             var p = r ? api("/rest/v1/testimonials?id=eq." + encodeURIComponent(r.id), { method: "PATCH", json: row }) : api("/rest/v1/testimonials", { method: "POST", json: row });
-            return p.then(function () { if (r && r.photo_url && r.photo_url !== row.photo_url) removeImage(r.photo_url); msg("Enregistré. Visible sur le site en moins de 2 minutes.", "ok"); return reload(); });
+            return p.then(function () { if (r && r.image_url && r.image_url !== row.image_url) removeImage(r.image_url); msg("Enregistré. Visible sur le site en moins de 2 minutes.", "ok"); return reload(); });
           }
         });
       }

@@ -129,11 +129,11 @@
   // ----- Témoignages : uniquement de vrais avis saisis dans l'espace administrateur -----
   var testi = [];
   function testiCard(r) {
-    var card = MDH.el("article", { class: "testi" }), name = String(r.author || "").slice(0, 80), u = MDH.safeHttps(r.photo_url);
+    var card = MDH.el("article", { class: "testi" }), name = String(r.author || "").slice(0, 80), u = MDH.safeHttps(r.image_url);
     if (u) card.appendChild(MDH.el("img", { class: "avatar-sm", src: u, alt: name, width: "64", height: "64", loading: "lazy" }));
     else card.appendChild(MDH.el("div", { class: "avatar-sm avatar-ph", "aria-hidden": "true", text: (name || "?").charAt(0).toUpperCase() }));
     var body = MDH.el("div", { class: "testi-body" });
-    body.appendChild(MDH.el("blockquote", { text: "“" + String(r.content || "").slice(0, 500) + "”" }));
+    body.appendChild(MDH.el("blockquote", { text: "“" + String(r.body || "").slice(0, 400) + "”" }));
     var who = MDH.el("div", { class: "who" }, [MDH.el("span", { text: name })]), n = Number(r.rating);
     if (n >= 1 && n <= 5) who.appendChild(MDH.el("span", { class: "stars", role: "img", "aria-label": n + " / 5", text: "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n) }));
     body.appendChild(who); card.appendChild(body);

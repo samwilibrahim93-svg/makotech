@@ -50,9 +50,9 @@ create policy "Lecture publique des produits actifs"
 create table if not exists public.testimonials (
   id uuid primary key default gen_random_uuid(),
   author text not null check (char_length(author) between 1 and 80),
-  content text not null check (char_length(content) between 1 and 500),
+  body text not null check (char_length(body) between 1 and 400),
   rating smallint check (rating between 1 and 5),
-  photo_url text,
+  image_url text check (image_url is null or image_url ~ '^https://'),
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
