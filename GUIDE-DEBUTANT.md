@@ -1,4 +1,4 @@
-# Guide débutant — MAKODIGITALHUB
+# Guide débutant — MAKOtech
 
 Ce guide t'explique, pas à pas, comment modifier ton site et le mettre en ligne **gratuitement**.
 Tout ce qui est utilisé ici est gratuit : GitHub (compte gratuit), GitHub Pages (hébergement gratuit), Supabase (offre gratuite).
@@ -121,3 +121,14 @@ Ces deux espaces restent masqués tant que tu n'as rien ajouté : on n'affiche q
 2. La liste des services que tu **proposes vraiment** (retire dans `i18n.js` ceux que tu ne fais pas).
 3. Ton histoire et tes engagements réels (page « À propos »).
 4. Tes premiers produits réels, avec prix et stocks exacts.
+
+
+## 7. Nouveau design MAKOtech (d'après ta maquette)
+
+- **Remplace tous les fichiers sur GitHub, y compris le dossier `assets/`** (il contient la photo d'accueil et l'image du bandeau).
+- **Témoignages** : nouvel onglet dans l'espace administrateur. Les faux avis de la maquette n'ont PAS été copiés : la section n'apparaît que si tu ajoutes un vrai avis, avec l'accord du client.
+- **Photo d'accueil** : celle de la maquette est utilisée par défaut. Si ce n'est pas toi, remplace-la dans Mon profil → « Photo principale de l'accueil ».
+- **Services « Réseaux & Internet » et « Tablettes »** viennent de ta maquette : garde-les seulement si tu les proposes vraiment.
+- **Coordonnées** : mets ton vrai numéro WhatsApp dans l'admin → Coordonnées (le numéro actuel est provisoire).
+- **Rendez-vous** : le formulaire envoie un message WhatsApp ; c'est toi qui confirmes le rendez-vous.
+- **Sécurité Supabase** : active « Leaked password protection » (Authentication → Sign In / Providers → Email).

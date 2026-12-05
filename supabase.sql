@@ -44,3 +44,20 @@ create policy "Lecture publique des produits actifs"
 --   et droits : lecture publique des éléments actifs, écriture réservée aux comptes de la table admins.
 -- Ne pas relancer ce fichier sur un projet déjà configuré.
 -- ============================================================
+
+
+-- ===== Témoignages (déjà créé dans ton projet ; à relancer seulement sur un nouveau projet) =====
+create table if not exists public.testimonials (
+  id uuid primary key default gen_random_uuid(),
+  author text not null check (char_length(author) between 1 and 80),
+  content text not null check (char_length(content) between 1 and 500),
+  rating smallint check (rating between 1 and 5),
+  photo_url text,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table public.testimonials enable row level security;
+create policy "public read active testimonials" on public.testimonials for select using (is_active = true or public.is_admin());
+create policy "admin insert testimonials" on public.testimonials for insert with check (public.is_admin());
+create policy "admin update testimonials" on public.testimonials for update using (public.is_admin()) with check (public.is_admin());
+create policy "admin delete testimonials" on public.testimonials for delete using (public.is_admin());

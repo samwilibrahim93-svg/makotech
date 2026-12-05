@@ -5,7 +5,7 @@
    ============================================================ */
 window.CONFIG = {
   // --- Identité ---
-  nom: "MAKODIGITALHUB",
+  nom: "MAKOtech",
 
   // --- Contact (⚠️ valeurs provisoires : remplacez-les par les vraies) ---
   // Numéro WhatsApp : chiffres uniquement, avec l'indicatif du pays, SANS "+" ni espaces.

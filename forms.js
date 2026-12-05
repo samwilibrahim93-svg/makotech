@@ -1,4 +1,4 @@
-/* MAKODIGITALHUB — formulaires (réparation et contact).
+/* MAKOtech — formulaires (réparation et contact).
    Rien n'est enregistré : après validation, on prépare un message WhatsApp que le visiteur envoie lui-même. */
 (function () {
   "use strict";
@@ -43,7 +43,7 @@
     function fillServices() {
       var cur = svc.value; svc.textContent = "";
       svc.appendChild(MDH.el("option", { value: "", text: t("rep.choose") }));
-      MDH.SERVICES.forEach(function (s) {
+      MDH.SERVICES.filter(function (s) { return s.items; }).forEach(function (s) {
         var g = MDH.el("optgroup", { label: t("svc." + s.id) });
         for (var i = 1; i <= s.items; i++) g.appendChild(MDH.el("option", { value: "svc." + s.id + "." + i, text: t("svc." + s.id + "." + i) }));
         svc.appendChild(g);
@@ -64,7 +64,7 @@
     function prefill() {
       var cur = MDH.current(); if (!cur || cur.view !== "reparation") return;
       var found = MDH.SERVICES.filter(function (x) { return x.id === cur.arg; })[0];
-      if (found) $("type").value = found.device;
+      if (found && found.device) $("type").value = found.device;
     }
     document.addEventListener("mdh:route", prefill); prefill();
 

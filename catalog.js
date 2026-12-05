@@ -1,4 +1,4 @@
-/* MAKODIGITALHUB — catalogue de la boutique (page Boutique + produits mis en avant sur l'accueil).
+/* MAKOtech — catalogue de la boutique (page Boutique + produits mis en avant sur l'accueil).
    Lit la table "products" de Supabase (clé publique) toutes les 2 minutes.
    Si Supabase n'est pas configuré : produits de DÉMONSTRATION signalés comme tels. */
 (function () {

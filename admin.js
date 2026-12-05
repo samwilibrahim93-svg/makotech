@@ -1,4 +1,4 @@
-/* MAKODIGITALHUB — espace administrateur.
+/* MAKOtech — espace administrateur.
    Connexion par e-mail + mot de passe (Supabase Auth). Les droits sont vérifiés par Supabase (RLS) :
    même si quelqu'un copiait cette page, sans compte administrateur il ne pourrait rien modifier. */
 (function () {
@@ -275,6 +275,34 @@
     });
   }
 
+  /* ---------- Témoignages (vrais avis de clients, avec leur accord) ---------- */
+  function showTestimonials() {
+    var fields = [
+      { key: "author", label: "Nom du client (ou prénom + initiale)", type: "text", required: true, max: 80, placeholder: "Ex. Awa K." },
+      { key: "content", label: "Son avis, tel qu'il l'a donné", type: "textarea", required: true, max: 500, hint: "Écris seulement un avis réel, publié avec l'accord du client." },
+      { key: "rating", label: "Note de 1 à 5 (facultatif)", type: "text", max: 1, pattern: /^[1-5]?$/, patternMsg: "Un chiffre de 1 à 5, ou laisse vide." },
+      { key: "photo_url", label: "Photo du client (facultatif)", type: "image", folder: "testimonials", hint: "Seulement avec l'accord du client." },
+      { key: "is_active", label: "Visible sur le site", type: "checkbox" }
+    ];
+    listPanel({
+      title: "Témoignages", intro: "Les avis de tes vrais clients. La section n'apparaît sur le site que s'il y en a au moins un visible.",
+      addLabel: "Ajouter un témoignage", path: "/rest/v1/testimonials", empty: "Aucun témoignage pour l'instant. Ajoute-en seulement quand un client te donne son accord.",
+      name: function (r) { return r.author; }, thumb: function (r) { return r.photo_url; }, images: function (r) { return [r.photo_url]; },
+      meta: function (r) { return String(r.content || "").slice(0, 60) + (String(r.content || "").length > 60 ? "…" : "") + (r.is_active ? "" : " · MASQUÉ"); },
+      edit: function (r, reload) {
+        var vals = r ? Object.assign({}, r, { rating: r.rating == null ? "" : String(r.rating) }) : { is_active: true, rating: "" };
+        openForm({
+          title: r ? "Modifier le témoignage" : "Ajouter un témoignage", fields: fields, values: vals,
+          onSave: function (v) {
+            var row = { author: v.author, content: v.content, rating: v.rating ? Number(v.rating) : null, photo_url: v.photo_url || null, is_active: v.is_active };
+            var p = r ? api("/rest/v1/testimonials?id=eq." + encodeURIComponent(r.id), { method: "PATCH", json: row }) : api("/rest/v1/testimonials", { method: "POST", json: row });
+            return p.then(function () { if (r && r.photo_url && r.photo_url !== row.photo_url) removeImage(r.photo_url); msg("Enregistré. Visible sur le site en moins de 2 minutes.", "ok"); return reload(); });
+          }
+        });
+      }
+    });
+  }
+
   /* ---------- Profil et coordonnées (table site_settings) ---------- */
   var SOC = /^https:\/\/\S+$/;
   var GROUPS = {
@@ -287,7 +315,7 @@
         { key: "profil_titre", label: "Titre ou métier", type: "text", max: 120, placeholder: "Ex. Technicien en informatique et réparation de téléphones" },
         { key: "profil_bio_fr", label: "Présentation courte (français)", type: "textarea", max: 1500, hint: "Laisse une ligne vide pour changer de paragraphe." },
         { key: "profil_bio_en", label: "Présentation courte (anglais)", type: "textarea", max: 1500, hint: "Facultatif : sans version anglaise, le français est affiché." },
-        { key: "hero_photo", label: "Photo principale de l'accueil (facultatif)", type: "image", folder: "hero", hint: "Remplace l'illustration du téléphone sur la page d'accueil." },
+        { key: "hero_photo", label: "Photo principale de l'accueil (facultatif)", type: "image", folder: "hero", hint: "Remplace la photo d'accueil par défaut. Mets une vraie photo de toi ou de ton atelier." },
         { key: "histoire_fr", label: "Notre histoire (français)", type: "textarea", max: 2000 },
         { key: "histoire_en", label: "Notre histoire (anglais)", type: "textarea", max: 2000 }
       ]
@@ -338,7 +366,7 @@
   function showTab(name) {
     msg("");
     document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tab") === name)); });
-    if (name === "products") showProducts(); else if (name === "work") showWork(); else if (name === "equipment") showEquipment(); else showSettings(name);
+    if (name === "products") showProducts(); else if (name === "work") showWork(); else if (name === "equipment") showEquipment(); else if (name === "testimonials") showTestimonials(); else showSettings(name);
   }
   function showLogin() { $("app-view").classList.add("hidden"); $("logout").classList.add("hidden"); $("login-view").classList.remove("hidden"); }
   function showApp() {
